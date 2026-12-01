@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TailGuard — Solana token due-diligence agent</title>
+<style>
+  :root{--bg:#0b0f14;--card:#131a22;--line:#243040;--txt:#e8eef4;--mut:#8fa3b5;--grn:#2ecc71;--yel:#f1c40f;--red:#e74c3c;--acc:#7c5cff}
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--txt)}
+  main{max-width:880px;margin:0 auto;padding:28px 18px 60px}
+  h1{font-size:34px;margin:0} h1 span{color:var(--acc)} .sub{color:var(--mut);margin:8px 0 22px;line-height:1.5}
+  .row{display:flex;gap:8px;flex-wrap:wrap} input{flex:1;min-width:260px;padding:13px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:15px}
+  button{padding:13px 18px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:600;cursor:pointer}
+  button.ghost{background:var(--card);border:1px solid var(--line);color:var(--txt)}
+  .ex{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px} .ex button{padding:8px 12px;font-size:13px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:20px}
+  .verdict{font-size:30px;font-weight:800} .PASS{color:var(--grn)} .WATCH{color:var(--yel)} .SKIP{color:var(--red)}
+  .score{font-size:15px;color:var(--mut)} table{width:100%;border-collapse:collapse;margin-top:12px} td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;font-size:14px;vertical-align:top}
+  .neg{color:var(--red);font-weight:700} .zero{color:var(--mut)} .src{color:var(--mut);font-size:12px}
+  .meta{color:var(--mut);font-size:13px;line-height:1.6} a{color:#9db8ff} footer{margin-top:34px;color:var(--mut);font-size:13px;line-height:1.6}
+  .chg{border-left:3px solid var(--yel);padding:6px 10px;margin:8px 0;background:#171e27;border-radius:6px;font-size:14px}
+  #status{color:var(--mut);margin-top:10px;min-height:20px}
+</style>
+</head>
+<body><main>
+  <h1>🛡️ Tail<span>Guard</span></h1>
+  <p class="sub">An autonomous due-diligence agent for the long tail of Solana. Paste any mint address — the agent investigates on its own, <b>cross-checks CoinGecko data against the mint account directly on Solana</b>, and issues a sourced verdict: <b>PASS / WATCH / SKIP</b>. Read-only: it never asks for a wallet, a signature, or your money.</p>
+
+  <div class="row"><input id="mint" placeholder="Paste a Solana mint address…"><button id="go">Investigate</button></div>
+  <div class="ex" id="examples"></div>
+  <div id="status"></div>
+  <div id="result"></div>
+
+  <div class="card"><h3 style="margin-top:0">👀 Watchlist — the agent keeps watching</h3>
+    <p class="meta">Tokens you add are re-investigated on every scan. If a verdict, score, or liquidity changes materially, the agent records it under Changes.</p>
+    <div class="row"><button class="ghost" id="scan">Run watchlist scan now</button></div>
+    <div id="watch"></div><h4>Changes detected</h4><div id="changes"></div>
+  </div>
+
+  <footer>
+    <b>How it works:</b> evidence is gathered live from the CoinGecko API (token info &amp; security flags, pools &amp; liquidity, recent trades, top holders) and cross-checked against the mint account read directly via Solana JSON-RPC (mint/freeze authority, supply). The scoring rubric is fixed and published in the README — every deduction above names its evidence and its source. Not financial advice; a 30-second first check, not a guarantee.<br><br>
+    Data by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> · On-chain verification via Solana RPC · Built for Long Tail: a CoinGecko API Hackathon on Solana.
+  </footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const fmt=n=>n==null?'—':'$'+Number(n).toLocaleString('en-US',{maximumFractionDigits:0});
+async function loadExamples(){ try{ const ex=await (await fetch('/api/examples')).json(); $('#examples').innerHTML=ex.map(e=>`<button class="ghost" data-m="${e.mint}">${e.label}</button>`).join(''); document.querySelectorAll('#examples button').forEach(b=>b.onclick=()=>{$('#mint').value=b.dataset.m; run();}); }catch{} }
+async function run(){ const mint=$('#mint').value.trim(); if(!mint) return; $('#status').textContent='Agent investigating — gathering CoinGecko evidence and reading the mint on Solana…'; $('#result').innerHTML='';
+  try{ const r=await fetch('/api/check?mint='+encodeURIComponent(mint)); const j=await r.json(); if(!r.ok) throw new Error(j.error||'failed'); render(j); $('#status').textContent=''; }
+  catch(e){ $('#status').textContent='Error: '+e.message; } }
+function render(j){ const f=j.factors.map(x=>`<tr><td class="${x.pts<0?'neg':'zero'}">${x.pts<0?x.pts:'0'}</td><td><b>${x.label}</b><br>${x.detail}<br><span class="src">Source: ${x.source}</span></td></tr>`).join('');
+  $('#result').innerHTML=`<div class="card"><div class="verdict ${j.verdict}">${j.verdict} <span class="score">— risk score ${j.score}/100 · ${j.token.name} (${j.token.symbol}) · mode: ${j.mode}${j.mode==='fixture'?' (recorded sample data)':' (live)'}</span></div>
+  <p class="meta">Price ${j.token.priceUsd==null?'—':'$'+j.token.priceUsd} · FDV ${fmt(j.token.fdvUsd)} · 24h volume ${fmt(j.token.volumeH24)}<br>
+  Top pool: ${j.topPool?`${j.topPool.name} · reserve ${fmt(j.topPool.reserveUsd)} · created ${j.topPool.createdAt}`:'none found'}<br>
+  Solana RPC cross-check: ${j.crossCheck?`mintAuthority ${j.crossCheck.mintAuthorityRpc?'SET ⚠️':'null ✓'} · freezeAuthority ${j.crossCheck.freezeAuthorityRpc?'SET ⚠️':'null ✓'} · supply ${j.crossCheck.supply} · program ${j.crossCheck.program}`:'unavailable'}<br>
+  Investigated at ${j.at} · <a href="https://solscan.io/token/${j.mint}" target="_blank" rel="noopener">View mint on Solscan</a></p>
+  <table><tr><th style="width:52px">Pts</th><th>Factor &amp; evidence</th></tr>${f}</table>
+  <div class="row" style="margin-top:14px"><button class="ghost" id="add">+ Add to watchlist</button></div></div>`;
+  $('#add').onclick=async()=>{ await fetch('/api/watchlist',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({mint:j.mint})}); loadWatch(); }; }
+async function loadWatch(){ const w=await (await fetch('/api/watchlist')).json();
+  $('#watch').innerHTML=w.items.length?`<table><tr><th>Token</th><th>Verdict</th><th>Score</th><th>Top-pool liquidity</th><th>Last scan</th></tr>${w.items.map(i=>`<tr><td>${i.symbol||''} <span class="src">${i.mint.slice(0,8)}…</span></td><td class="${i.last.verdict}"><b>${i.last.verdict}</b></td><td>${i.last.score}</td><td>${fmt(i.last.liquidity)}</td><td class="src">${i.last.at}</td></tr>`).join('')}</table>`:'<p class="meta">Empty — investigate a token and add it.</p>';
+  $('#changes').innerHTML=w.changes.length?w.changes.map(c=>`<div class="chg"><b>${c.symbol||''}</b> ${c.mint.slice(0,8)}… — ${c.diffs.join(' · ')}<br><span class="src">${c.at}</span></div>`).join(''):'<p class="meta">No changes recorded yet.</p>'; }
+$('#go').onclick=run; $('#mint').addEventListener('keydown',e=>{if(e.key==='Enter')run()});
+$('#scan').onclick=async()=>{ $('#status').textContent='Scanning watchlist…'; await fetch('/api/scan',{method:'POST'}); $('#status').textContent=''; loadWatch(); };
+loadExamples(); loadWatch();
+</script></body></html>
