@@ -84,4 +84,5 @@ const server = http.createServer(async (req, res) => {
 
 const PORT = process.env.PORT || 4173;
 if (require.main === module) server.listen(PORT, () => console.log(`TailGuard on http://localhost:${PORT} (live=${cg.hasKey() && process.env.FIXTURE !== '1'})`));
-module.exports = { server, scanWatchlist };
+module.exports = server;
+module.exports.scanWatchlist = scanWatchlist;
