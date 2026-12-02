@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:18,000
+A new Solana token launches every minute. Most are unaudited and short-lived. TailGuard investigates before you trust.
+
+2
+00:00:18,000 --> 00:00:32,000
+One click investigates the newest pool on CoinGecko — this token is five minutes old.
+
+3
+00:00:32,000 --> 00:00:52,000
+The verdict: WATCH, 47/100. $53 of volume and $1,662 of liquidity is not enough evidence to trust.
+
+4
+00:00:52,000 --> 00:01:05,000
+The same agent on an established token: Wrapped SOL.
+
+5
+00:01:05,000 --> 00:01:22,000
+PASS, 86/100 — every deduction names its evidence and its CoinGecko source.
+
+6
+00:01:22,000 --> 00:01:42,000
+Interesting tokens go on the watchlist; the agent keeps re-investigating them on its own.
+
+7
+00:01:42,000 --> 00:02:05,000
+No LLM, no guessing: the scoring rubric is fixed, published, and unit-tested in the repo.
+
+8
+00:02:05,000 --> 00:02:30,000
+All evidence comes from the CoinGecko API, cross-checked against the mint account on Solana RPC. The API key never leaves the server.
+
+9
+00:02:30,000 --> 00:02:47,000
+Read-only by design — no wallet, no signature, no transactions. Data by CoinGecko API.
