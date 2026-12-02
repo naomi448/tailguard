@@ -49,4 +49,4 @@ Data by CoinGecko API.
 1. ~~Create the empty **public** GitHub repo~~ — DONE 2 Dec: naomi448/tailguard, code uploaded, public.
 2. ~~Deploy on Vercel~~ — DONE 2 Dec: live at https://tailguard-three.vercel.app (health `live:true`; Wrapped SOL → PASS 86; just-launched pump.fun token → SKIP 42; screenshots in README).
 3. ~~Record + upload the video~~ — DONE 2 Dec: recorded (2:47, reviewed) and uploaded to YouTube: https://youtu.be/Lu0ysrmCMg0 (title/description verified). Caption SRT attached by Yan and verified live by Muse (English track present, text renders on time).
-4. Fill X handle + click final submit on the **AI Agents** listing before **Wed 16 Dec 2026 06:59 WIB** (target 15 Dec).
+4. ~~Fill X handle + click final submit~~ — **SUBMITTED by Yan 2 Dec 2026, 17:40 WIB** on the **AI Agents** listing ("Submission Received!" confirmation screen; listing showed 13 submissions). Form deltas vs the structured-data draft: a required "Link to Your Submission" field (filled with the live demo URL) and an optional "Tweet Link" field (left empty, as its own help text allows). Results expected 22 Dec 2026, 19:00 WIB.
