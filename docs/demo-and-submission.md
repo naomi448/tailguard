@@ -37,7 +37,7 @@ Data by CoinGecko API.
 ## Earn submission form — 7 fields (draft text, Yan submits)
 
 1. **Public GitHub repository:** https://github.com/naomi448/tailguard _(created by Yan 2 Dec; publicly visible again after GitHub Support lifted the account flag on 2 Dec, ticket 5086949)_
-2. **Demo video ≤ 3 min:** https://youtu.be/Lu0ysrmCMg0 _(uploaded by Yan 2 Dec 2026; title and description verified live by Muse; caption SRT prepared at `docs/demo-captions.en.srt` — Yan attaches it via YouTube Studio → Subtitles)_
+2. **Demo video ≤ 3 min:** https://youtu.be/Lu0ysrmCMg0 _(uploaded by Yan 2 Dec 2026; title, description, and the manually uploaded English caption track all verified live by Muse in a real player — caption text renders at the timed scenes, duration 2:47)_
 3. **Project name and one-line pitch:** "TailGuard — an autonomous due-diligence agent that cross-checks CoinGecko data against the Solana chain itself and tells you PASS, WATCH, or SKIP before you ape into a long-tail token."
 4. **What role does CoinGecko API play?** "CoinGecko API is the agent's entire evidence base: token info and security flags (mint/freeze authority, gt_score, honeypot, developer holding), on-chain pools and liquidity, pool OHLCV and recent trades for sell pressure, top holders for concentration, and new-pool discovery for the live example. Every figure in every verdict memo names the CoinGecko endpoint it came from. All calls run server-side through a small proxy so the API key never reaches the browser."
 5. **How does your project use Solana?** "TailGuard investigates Solana SPL tokens only. Beyond CoinGecko's Solana on-chain data, the agent independently reads each mint account directly via Solana JSON-RPC (mintAuthority, freezeAuthority, supply, decimals) and compares it with CoinGecko's flags — disagreements are surfaced as findings. Every memo links to Solscan for manual re-verification. It is deliberately read-only: no wallet, no signatures, no transactions."
@@ -48,5 +48,5 @@ Data by CoinGecko API.
 
 1. ~~Create the empty **public** GitHub repo~~ — DONE 2 Dec: naomi448/tailguard, code uploaded, public.
 2. ~~Deploy on Vercel~~ — DONE 2 Dec: live at https://tailguard-three.vercel.app (health `live:true`; Wrapped SOL → PASS 86; just-launched pump.fun token → SKIP 42; screenshots in README).
-3. ~~Record + upload the video~~ — DONE 2 Dec: recorded (2:47, reviewed) and uploaded to YouTube: https://youtu.be/Lu0ysrmCMg0 (title/description verified). Remaining: attach the caption SRT (`docs/demo-captions.en.srt`) via YouTube Studio → Subtitles.
+3. ~~Record + upload the video~~ — DONE 2 Dec: recorded (2:47, reviewed) and uploaded to YouTube: https://youtu.be/Lu0ysrmCMg0 (title/description verified). Caption SRT attached by Yan and verified live by Muse (English track present, text renders on time).
 4. Fill X handle + click final submit on the **AI Agents** listing before **Wed 16 Dec 2026 06:59 WIB** (target 15 Dec).
