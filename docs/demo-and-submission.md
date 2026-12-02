@@ -23,6 +23,6 @@
 ## Remaining Yan steps
 
 1. ~~Create the empty **public** GitHub repo~~ — DONE 2 Dec: naomi448/tailguard, code uploaded, public.
-2. Deploy on Vercel: import repo, set env `COINGECKO_API_KEY`, deploy (Muse guides step by step). IN PROGRESS 2 Dec after the GitHub flag was lifted.
+2. ~~Deploy on Vercel~~ — DONE 2 Dec: live at https://tailguard-three.vercel.app (health `live:true`; Wrapped SOL → PASS 86; just-launched pump.fun token → SKIP 42; screenshots in README).
 3. Record the silent video from the script above; upload to YouTube/Loom.
 4. Fill X handle + click final submit on the **AI Agents** listing before **Wed 16 Dec 2026 06:59 WIB** (target 15 Dec).
