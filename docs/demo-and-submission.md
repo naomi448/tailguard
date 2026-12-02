@@ -12,7 +12,7 @@
 
 ## Earn submission form — 7 fields (draft text, Yan submits)
 
-1. **Public GitHub repository:** _(Yan creates the empty public repo on the web; URL pasted here)_
+1. **Public GitHub repository:** https://github.com/naomi448/tailguard _(created by Yan 2 Dec; publicly visible again after GitHub Support lifted the account flag on 2 Dec, ticket 5086949)_
 2. **Demo video ≤ 3 min:** _(YouTube/Loom link after Yan records)_
 3. **Project name and one-line pitch:** "TailGuard — an autonomous due-diligence agent that cross-checks CoinGecko data against the Solana chain itself and tells you PASS, WATCH, or SKIP before you ape into a long-tail token."
 4. **What role does CoinGecko API play?** "CoinGecko API is the agent's entire evidence base: token info and security flags (mint/freeze authority, gt_score, honeypot, developer holding), on-chain pools and liquidity, pool OHLCV and recent trades for sell pressure, top holders for concentration, and new-pool discovery for the live example. Every figure in every verdict memo names the CoinGecko endpoint it came from. All calls run server-side through a small proxy so the API key never reaches the browser."
@@ -22,7 +22,7 @@
 
 ## Remaining Yan steps
 
-1. Create the empty **public** GitHub repo (web) when Muse asks — suggested name `tailguard`.
-2. Deploy on Vercel: import repo, set env `COINGECKO_API_KEY`, deploy (Muse guides step by step).
+1. ~~Create the empty **public** GitHub repo~~ — DONE 2 Dec: naomi448/tailguard, code uploaded, public.
+2. Deploy on Vercel: import repo, set env `COINGECKO_API_KEY`, deploy (Muse guides step by step). IN PROGRESS 2 Dec after the GitHub flag was lifted.
 3. Record the silent video from the script above; upload to YouTube/Loom.
 4. Fill X handle + click final submit on the **AI Agents** listing before **Wed 16 Dec 2026 06:59 WIB** (target 15 Dec).

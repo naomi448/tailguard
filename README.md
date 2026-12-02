@@ -75,12 +75,26 @@ No key? `FIXTURE=1 npm start` runs the full flow on clearly-labelled recorded sa
 
 ## Deploy (live demo)
 
-- **Vercel:** import the repo, set the `COINGECKO_API_KEY` environment variable, deploy — `vercel.json` routes everything to the server function. Note: on serverless, the watchlist is stored in `/tmp` and resets on cold starts.
+- **Vercel:** import the repo, set the `COINGECKO_API_KEY` environment variable, deploy — the catch-all function in `api/` routes every `/api/*` call to the same server that runs locally, and Vercel serves the static front-end from `public/`. Note: on serverless, the watchlist is stored in `/tmp` and resets on cold starts. Live demo: https://tailguard-three.vercel.app
 - **Any Node host (e.g. Render):** `npm start` with `COINGECKO_API_KEY` set; the watchlist then persists in `data/watchlist.json`.
 
 ## Screenshots
 
-<!-- After the live deploy, add 2-4 screenshots/GIFs here: home, a SKIP memo, a PASS memo, watchlist changes. -->
+**Home — paste any Solana mint, or start from a live example (the "Just launched" button is fed by CoinGecko's newest pools):**
+
+![TailGuard home](docs/screenshots/home.png)
+
+**PASS memo — Wrapped SOL, score 86/100. Every factor names its evidence and its source; authorities cross-checked against Solana RPC:**
+
+![PASS memo for Wrapped SOL](docs/screenshots/pass-memo.png)
+
+**SKIP memo — a minutes-old pump.fun token, score 42/100: $2.3k liquidity, zero trading history, holder distribution not yet indexed, gt_score 21:**
+
+![SKIP memo for a just-launched token](docs/screenshots/skip-memo.png)
+
+**Watchlist — the agent keeps watching added tokens and records verdict / score / liquidity changes on every scan:**
+
+![Watchlist](docs/screenshots/watchlist.png)
 
 ## Attribution
 
